@@ -50,6 +50,11 @@
         enable = true;
         inherit skills;
 
+        settings = {
+          autoInstallIdeExtension = false;
+          claudeInChromeDefaultEnabled = false;
+        };
+
         mcpServers = {
           context7 = {
             type = "stdio";
