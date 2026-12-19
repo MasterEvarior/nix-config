@@ -2,10 +2,8 @@
   description = "My NixOS configurations";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    # cypress: 15.19.0 -> 16.1.0, not merged yet: https://github.com/NixOS/nixpkgs/pull/562252
-    nixpkgs-cypress-pr.url = "github:phanirithvij/nixpkgs/bd6b41ee850c7ac513fd5be75cee6cc7b153822a";
     grub2-themes.url = "github:vinceliuice/grub2-themes";
     catppuccin-vsc.url = "https://flakehub.com/f/catppuccin/vscode/*.tar.gz";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
@@ -15,7 +13,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -63,17 +61,6 @@
       pkgs-unstable = import inputs.nixpkgs-unstable {
         inherit system;
         config.allowUnfree = true;
-        overlays = [
-          (final: prev: {
-            cypress =
-              (import inputs.nixpkgs-cypress-pr {
-                inherit system;
-                config.permittedInsecurePackages = [
-                  "cypress-15.19.0"
-                ];
-              }).cypress;
-          })
-        ];
       };
       zen-browser = inputs.zen-browser.packages."${system}".default;
       aoe = inputs.agent-of-empires.packages."${system}".default;

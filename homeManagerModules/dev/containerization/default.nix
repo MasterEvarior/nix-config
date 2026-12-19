@@ -30,7 +30,6 @@
       ];
 
       home.packages = with pkgs; [
-        lazydocker
         dive
       ];
 

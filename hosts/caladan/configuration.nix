@@ -8,8 +8,6 @@
   ];
 
   modules = {
-    plymouth.enable = true;
-
     # Metainfo for Home Manager
     hardwareInfo = {
       gpu = "amd";

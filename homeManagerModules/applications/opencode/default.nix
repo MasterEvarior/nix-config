@@ -92,7 +92,7 @@
         inherit (cfg) package;
 
         enable = true;
-        tui.theme = cfg.theme;
+        cli.theme = cfg.theme;
         settings = {
           share = cfg.share;
           autoupdate = false;

@@ -37,7 +37,7 @@ in
     applications = {
       onedrive.enable = true;
       claude.enable = true;
-      cypress.enable = true;
+      cypress.enable = false;
       aoe.enable = true;
       herdr.enable = true;
       codegrab.enable = true;
