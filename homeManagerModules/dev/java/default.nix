@@ -41,7 +41,7 @@
           # Additional Java Versions
         ]
         ++ [
-          pkgs-unstable.jetbrains.idea
+          pkgs-unstable.intellij-idea
         ];
 
       home.shellAliases =
