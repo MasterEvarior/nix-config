@@ -24,6 +24,15 @@ in
     fluffychat
   ];
 
+  programs.mcp.servers = {
+    balsamiq = {
+      url = "https://bais.balsamiq.com/mcp";
+    };
+    gitlab = {
+      url = "https://gitlab.fhnw.ch/api/v4/mcp";
+    };
+  };
+
   homeModules = {
     sops = {
       enable = true;

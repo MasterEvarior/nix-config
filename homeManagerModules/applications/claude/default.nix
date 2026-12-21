@@ -46,7 +46,7 @@
         "fence/fence.json".text = builtins.toJSON (import ./fence-config.nix { inherit cfg; });
       };
 
-      programs.claude-code = {
+      programs.mcp = {
         enable = true;
         inherit skills;
 
@@ -57,18 +57,15 @@
 
         mcpServers = {
           context7 = {
-            type = "stdio";
             command = lib.getExe pkgs-unstable.context7-mcp;
           };
           nixos = {
-            type = "stdio";
             command = lib.getExe pkgs-unstable.mcp-nixos;
             env = {
               FASTMCP_CHECK_FOR_UPDATES = "off";
             };
           };
           gitlab = {
-            type = "http";
             url = "https://gitlab.fhnw.ch/api/v4/mcp";
           };
         };
