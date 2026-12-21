@@ -171,6 +171,9 @@
               "workbench.startupEditor" = cfg.workbench.startupEditor;
               "workbench.tips.enabled" = cfg.workbench.tipsEnabled;
               "workbench.editor.empty.hint" = "hidden";
+              "workbench.activityBar.compact" = true;
+              "workbench.statusBar.visible" = false;
+              "window.menuBarVisibility" = "compact";
             }
             cfg.additionalUserSettings
           ];
