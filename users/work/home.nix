@@ -42,7 +42,6 @@
       herdr.enable = true;
       codegrab.enable = true;
       opencode.enable = true;
-      espanso.enable = true;
       mdbook.enable = true;
       deja-dup.enable = true;
       meld.enable = true;

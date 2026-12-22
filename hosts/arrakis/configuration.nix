@@ -104,9 +104,6 @@
     };
   };
 
-  # Enable espanso also for work
-  services.espanso.enable = true;
-
   # Needed for a11y testing
   services.orca.enable = true;
 
