@@ -48,14 +48,8 @@
 
       programs.mcp = {
         enable = true;
-        inherit skills;
 
-        settings = {
-          autoInstallIdeExtension = false;
-          claudeInChromeDefaultEnabled = false;
-        };
-
-        mcpServers = {
+        servers = {
           context7 = {
             command = lib.getExe pkgs-unstable.context7-mcp;
           };
@@ -65,9 +59,17 @@
               FASTMCP_CHECK_FOR_UPDATES = "off";
             };
           };
-          gitlab = {
-            url = "https://gitlab.fhnw.ch/api/v4/mcp";
-          };
+        };
+      };
+
+      programs.claude-code = {
+        enable = true;
+        enableMcpIntegration = true;
+        inherit skills;
+
+        settings = {
+          autoInstallIdeExtension = false;
+          claudeInChromeDefaultEnabled = false;
         };
 
         context = ''
