@@ -21,7 +21,6 @@
     ./deja-dup
     ./fastfetch
     ./firefox
-    ./flex-launcher
     ./fzf
     ./github-cli
     ./gitlab-cli
@@ -35,13 +34,11 @@
     ./meld
     ./micro
     ./ms-teams
-    ./nano
     ./ollama
     ./onedrive
     ./opencode
     ./openconnect
     ./playerctl
-    ./signal
     ./spotify
     ./treefmt
     ./utils
@@ -50,7 +47,6 @@
     ./yazi
     ./zathura
     ./zellij
-    ./zen-browser
     ./zotero
     ./zoxide
   ];

@@ -13,20 +13,11 @@
       type = lib.types.bool;
       description = "Wether to set Micro as the default editor for everything shell";
     };
-    replaceNano = lib.mkOption {
-      default = true;
-      example = true;
-      type = lib.types.bool;
-      description = ''
-        If true, this will disable the nano HM module and set an alias to redirect "nano" to "micro"
-      '';
-    };
   };
 
   config =
     let
       cfg = config.homeModules.applications.micro;
-      alias = if cfg.replaceNano then { nano = "micro"; } else { };
       variables =
         if cfg.makeDefault then
           {
@@ -97,8 +88,12 @@
         }
       );
 
-      home.shellAliases = alias;
-      home.sessionVariables = variables;
-      homeModules.applications.nano.enable = (!cfg.replaceNano);
+      home = {
+        shellAliases = {
+          nano = "micro";
+        };
+
+        sessionVariables = variables;
+      };
     };
 }

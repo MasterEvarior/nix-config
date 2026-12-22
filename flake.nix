@@ -33,12 +33,6 @@
       flake = false;
     };
 
-    # Zen
-    zen-browser = {
-      url = "github:MarceColl/zen-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Session manager for AI coding agents
     agent-of-empires = {
       url = "github:agent-of-empires/agent-of-empires";
@@ -62,7 +56,6 @@
         inherit system;
         config.allowUnfree = true;
       };
-      zen-browser = inputs.zen-browser.packages."${system}".default;
       aoe = inputs.agent-of-empires.packages."${system}".default;
       lfiles = import ./lib/files.nix { inherit lib; };
       customLibs = {
@@ -94,7 +87,6 @@
               home-manager.extraSpecialArgs = {
                 inherit inputs;
                 inherit pkgs-unstable;
-                inherit zen-browser;
                 inherit aoe;
                 inherit lfiles;
               };
