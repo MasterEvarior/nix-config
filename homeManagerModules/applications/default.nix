@@ -7,7 +7,6 @@
 {
   imports = [
     ./1password
-    ./act
     ./aoe
     ./b2-backup
     ./bemoji
@@ -16,23 +15,18 @@
     ./btop
     ./chromium
     ./claude
-    ./codesnap
     ./codegrab
     ./comma
     ./cypress
     ./deja-dup
-    ./dooit
     ./fastfetch
     ./firefox
     ./flex-launcher
-    ./floorp
     ./fzf
     ./github-cli
     ./gitlab-cli
-    ./gowall
     ./harper
     ./helix
-    ./herdr
     ./lazygit
     ./libreoffice
     ./license-cli
