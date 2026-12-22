@@ -55,21 +55,25 @@
               host = "webtransfer.ch";
               file = ./assets/ssh/webtransfer.pub;
               identitiesOnly = true;
+              item = "bfpgvfdyd2m376cngwdq72ztbm";
             }
             {
               host = "sl3255.web.hostpoint.ch";
               file = ./assets/ssh/webtransfer.pub;
               identitiesOnly = true;
+              item = "bfpgvfdyd2m376cngwdq72ztbm";
             }
             {
               host = "gitlab.puzzle.ch";
               file = ./assets/ssh/gitlab_puzzle.pub;
               identitiesOnly = true;
+              item = "giivzxyjovezwdw3i4fjxmusem";
             }
             {
               host = "code.ssb.ch";
               file = ./assets/ssh/sbb.pub;
               identitiesOnly = true;
+              item = "uumliex34eovubzqrhst2v7o4m";
             }
           ];
         };

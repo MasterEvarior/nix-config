@@ -62,14 +62,17 @@ in
             {
               host = "192.168.68.66";
               file = ./assets/ssh/homelab_1.pub;
+              item = "dm3mpbcmvlvm2r4jk24hqk4nwu";
+            }
+            {
+              host = "192.168.68.65";
+              file = ./assets/ssh/adguard_1.pub;
+              item = "4pv5pg26ko2jto4ubn7camwlxy";
             }
             {
               host = "gitlab.fhnw.ch";
               file = ./assets/ssh/gitlab_fhnw.pub;
-            }
-            {
-              host = "185.79.235.161";
-              file = ./assets/ssh/cloudscale.pub;
+              item = "agmon3yb67li4bzcpnu7k6rhga";
             }
           ];
         };

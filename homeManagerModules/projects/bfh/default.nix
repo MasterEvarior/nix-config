@@ -122,18 +122,21 @@
           let
             bfhPublicCertificate = ./assets/BFH.pub;
             bfhUser = "ext-brag2";
+            bfhItem = "BFH";
           in
           [
             {
               host = "ssh.esb.bfh.ch";
               user = bfhUser;
               file = bfhPublicCertificate;
+              item = bfhItem;
             }
             {
               host = "master*.k8s.bfh.ch";
               user = bfhUser;
               proxyJump = bfhUser + "@ssh.esb.bfh.ch";
               file = bfhPublicCertificate;
+              item = bfhItem;
               localForwards = [
                 {
                   bind.port = 16443;
@@ -149,16 +152,19 @@
               user = bfhUser;
               proxyJump = bfhUser + "@ssh.esb.bfh.ch";
               file = bfhPublicCertificate;
+              item = bfhItem;
             }
             {
               host = "ssh.esb-test.bfh.ch";
               user = bfhUser;
               file = bfhPublicCertificate;
+              item = bfhItem;
             }
             {
               host = "master*.k8s-test.bfh.ch";
               user = bfhUser;
               file = bfhPublicCertificate;
+              item = bfhItem;
               proxyJump = bfhUser + "@ssh.esb-test.bfh.ch";
               localForwards = [
                 {
@@ -175,17 +181,20 @@
               user = bfhUser;
               proxyJump = bfhUser + "@ssh.esb-test.bfh.ch";
               file = bfhPublicCertificate;
+              item = bfhItem;
             }
             {
               host = "*.bfh.ch !*.esb.bfh.ch !*.k8s.bfh.ch !*.esb-test.bfh.ch !*.k8s-test.bfh.ch";
               user = bfhUser;
               proxyJump = bfhUser + "@ssh.bfh.science";
               file = bfhPublicCertificate;
+              item = bfhItem;
             }
             {
               host = "ssh.bfh.science";
               user = bfhUser;
               file = bfhPublicCertificate;
+              item = bfhItem;
             }
           ];
       };

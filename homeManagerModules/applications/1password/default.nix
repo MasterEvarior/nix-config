@@ -44,6 +44,12 @@
               type = lib.types.path;
               description = "Path to your public key";
             };
+            item = lib.mkOption {
+              default = null;
+              example = "GitLab Puzzle";
+              type = lib.types.nullOr lib.types.str;
+              description = "Name of the 1Password item holding this key. If set, the key is added to the agent's allow list (see agent.toml).";
+            };
           };
         });
     in
@@ -61,6 +67,12 @@
           example = "ssh-ed25519 AAAAC3...";
           type = lib.types.str;
           description = "The public SSH key to use for signing git commits";
+        };
+        item = lib.mkOption {
+          default = "fnmb54nt7cfvo3xwkp3mipwpse";
+          example = "Git Signing Key";
+          type = lib.types.nullOr lib.types.str;
+          description = "Name of the 1Password item holding the signing key. If set, the key is added to the agent's allow list (see agent.toml).";
         };
       };
       ssh = {
@@ -83,6 +95,11 @@
       cfg = config.homeModules.applications."1password";
       getFileName = keyPath: baseNameOf (toString keyPath);
       getStablePath = keyPath: "${config.home.homeDirectory}/.ssh/public-keys/${getFileName keyPath}";
+      githubItem = "euocybplg6veha3fjsr4noiskq";
+      configuredItems = lib.filter (i: i != null) (
+        (map (k: k.item) cfg.ssh.additionalPublicKeys) ++ [ cfg.signing.item ]
+      );
+      agentItems = lib.unique (configuredItems ++ [ githubItem ]);
       generateHomeFileEntries =
         keysList:
         lib.listToAttrs (
@@ -159,7 +176,13 @@
         };
 
       home.sessionVariables = lib.mkIf cfg.ssh.configureSSH {
-        SSH_AUTH_SOCK = "~/.1password/agent.sock";
+        SSH_AUTH_SOCK = "${config.home.homeDirectory}/.1password/agent.sock";
+      };
+
+      xdg.configFile."1Password/ssh/agent.toml" = lib.mkIf (configuredItems != [ ]) {
+        source = (pkgs.formats.toml { }).generate "1password-agent.toml" {
+          ssh-keys = map (item: { inherit item; }) agentItems;
+        };
       };
 
       home.file = lib.mkIf cfg.ssh.configureSSH (
