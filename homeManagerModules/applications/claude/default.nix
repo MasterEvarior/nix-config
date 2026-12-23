@@ -32,18 +32,31 @@
       skills = lib.mapAttrs' (
         name: drv: lib.nameValuePair (lib.removeSuffix "-claude" name) drv
       ) skillPackages;
+      fenceSettings = pkgs.writeText "fence.json" (
+        builtins.toJSON (import ./fence-config.nix { inherit cfg; })
+      );
+      claudePackage =
+        if cfg.fence.enable then
+          pkgs.symlinkJoin {
+            name = "claude-code-${pkgs-unstable.claude-code.version}";
+            paths = [ pkgs-unstable.claude-code ];
+            nativeBuildInputs = [ pkgs.makeWrapper ];
+            postBuild = ''
+              rm $out/bin/claude
+              makeWrapper ${lib.getExe cfg.fence.package} $out/bin/claude \
+                --add-flags "--settings ${fenceSettings} -- ${lib.getExe pkgs-unstable.claude-code}"
+            '';
+            meta.mainProgram = "claude";
+          }
+        else
+          pkgs-unstable.claude-code;
     in
     lib.mkIf config.homeModules.applications.claude.enable {
       home.packages = [
         cfg.fence.package
       ];
-
-      home.shellAliases = lib.mkIf cfg.fence.enable {
-        claude = "${lib.getExe cfg.fence.package} -- claude";
-      };
-
       xdg.configFile = lib.mkIf cfg.fence.enable {
-        "fence/fence.json".text = builtins.toJSON (import ./fence-config.nix { inherit cfg; });
+        "fence/fence.json".source = fenceSettings;
       };
 
       programs.mcp = {
@@ -70,6 +83,7 @@
 
       programs.claude-code = {
         enable = true;
+        package = claudePackage;
         enableMcpIntegration = true;
         inherit skills;
 

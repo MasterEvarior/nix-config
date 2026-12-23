@@ -9,6 +9,7 @@
     # https://github.com/fencesandbox/fence/issues/232
     allowRead = [ "/nix/store" ];
     allowExecute = [ "/nix/store" ];
+    allowWrite = [ "/tmp/aoe-hooks-*" ];
   };
   command = {
     deny = [
@@ -80,9 +81,9 @@
       "kubectl cp"
       "oc cp"
 
-	  # SOPS
-	  "sops"
-	  "sops edit"
+      # SOPS
+      "sops"
+      "sops edit"
     ];
     allow = [
       "gh issue create"
