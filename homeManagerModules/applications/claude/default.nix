@@ -53,6 +53,12 @@
           context7 = {
             command = lib.getExe pkgs-unstable.context7-mcp;
           };
+          k8s = {
+            command = lib.getExe pkgs-unstable.mcp-k8s-go;
+            args = [
+              "--readonly"
+            ];
+          };
           nixos = {
             command = lib.getExe pkgs-unstable.mcp-nixos;
             env = {
