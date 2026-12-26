@@ -10,7 +10,6 @@
     ./aoe
     ./b2-backup
     ./bemoji
-    ./bitwarden
     ./bruno
     ./btop
     ./chromium
@@ -28,7 +27,6 @@
     ./helix
     ./lazygit
     ./libreoffice
-    ./license-cli
     ./lsd
     ./mdbook
     ./meld
@@ -46,7 +44,6 @@
     ./watson
     ./yazi
     ./zathura
-    ./zellij
     ./zotero
     ./zoxide
   ];

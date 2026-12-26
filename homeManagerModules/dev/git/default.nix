@@ -57,6 +57,9 @@
       cpbScript = pkgs.writers.writeBash "git-cpb-script" (
         builtins.readFile ./assets/cherry-pick-branch.sh
       );
+      extractIssueScript = pkgs.writers.writeBash "git-extract-issue" (
+        builtins.readFile ./assets/extract-issue.sh
+      );
       caStrip = pkgs.writers.writeBash "git-co-author-strip-script" (
         builtins.readFile ./assets/co-author-strip.sh
       );
@@ -123,9 +126,10 @@
 
             # Commit
             amend = "commit --amend --no-edit";
-            cm = "commit -m";
+            cm = ''!f() { msg=$1; shift; issue=$(${extractIssueScript}); git commit -m "$msg $issue" "$@";}; f'';
+            cms = "commit -m";
             uncommit = ''reset --soft "HEAD~1"'';
-            wip = ''!git aa && git cm "wip: change me later" --no-verify '';
+            wip = ''!git aa && git cms "wip: change me later" --no-verify '';
             unwip = ''!f() { msg=$(git log -1 --pretty=%s); if [ "$msg" = "wip: change me later" ]; then git reset --soft HEAD~1; else echo "The last commit is not a wip commit"; fi; }; f'';
 
             # Log
