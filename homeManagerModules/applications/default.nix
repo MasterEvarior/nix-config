@@ -38,6 +38,7 @@
     ./openconnect
     ./playerctl
     ./spotify
+    ./superfile
     ./treefmt
     ./utils
     ./vscode
@@ -75,12 +76,12 @@
         micro.enable = enableByDefault;
         lazygit.enable = enableByDefault;
         libreoffice.enable = enableByDefault;
+        superfile.enable = enableByDefault;
         zoxide.enable = enableByDefault;
         lsd.enable = enableByDefault;
         playerctl.enable = enableByDefault;
         utils.enable = enableByDefault;
         btop.enable = enableByDefault;
-        yazi.enable = enableByDefault;
       };
     };
 }

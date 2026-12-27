@@ -82,11 +82,7 @@
 
       homeModules.applications = {
         bemoji.enable = enableByDefault;
-        zathura = {
-          enable = enableByDefault;
-          makeDefaultApplication = true;
-        };
-        yazi.enable = true;
+        superfile.enable = enableByDefault;
       };
 
       homeModules.desktop.sway = {

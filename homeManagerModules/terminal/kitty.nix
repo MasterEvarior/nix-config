@@ -427,7 +427,7 @@
 
       homeModules.desktop.sway = rec {
         terminal = (lib.getExe pkgs.kitty);
-        fileBrowser = terminal + " -e ${lib.getExe pkgs.yazi}";
+        fileBrowser = terminal + " -e ${lib.getExe pkgs.superfile}";
       };
     };
 }
